@@ -15,7 +15,19 @@ body {
   justify-content: center;
   min-height: 100dvh;
   gap: 24px;
-  background-color: #f1f5f9;
+  /* background-color: #f1f5f9; */
+}
+
+.traffic-app.red {
+  background-color: #f4d6d6;
+}
+
+.traffic-app.yellow {
+  background-color: #f4efd4;
+}
+
+.traffic-app.green {
+  background-color: #d6f1db;
 }
 
 .traffic-app h1 {
@@ -60,9 +72,21 @@ body {
 }
 
 .message {
-  color: #334155;
+  /* color: #334155; */
   font-size: 24px;
   font-weight: 700;
+}
+
+.message.red {
+  color: #c90404;
+}
+
+.message.yellow {
+  color: #e7ae02;
+}
+
+.message.green {
+  color: #008131;
 }
 
 .actions {
