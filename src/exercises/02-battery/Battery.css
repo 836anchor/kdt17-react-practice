@@ -1,0 +1,322 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.battery-app {
+  box-sizing: border-box;
+  padding: 24px;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eef2f7;
+  color: #334155;
+  font-family: Arial, sans-serif;
+}
+
+.battery-app * {
+  box-sizing: border-box;
+}
+
+/* 카드 */
+.battery-app .battery-card {
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px #17212e0d;
+}
+
+/* 헤더 */
+.battery-app .battery-header {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.battery-app .battery-header h1 {
+  margin: 0;
+  color: #17212e;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+
+.battery-app .battery-version {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* 디스플레이 */
+.battery-app .battery-display {
+  padding: 28px 20px;
+  border-radius: 18px;
+  background: #17212e;
+  text-align: center;
+}
+
+.battery-app .battery-label {
+  margin: 0;
+  color: #a5b4c7;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.battery-app .battery-percent {
+  margin: 12px 0 24px;
+  color: #fff;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.battery-app .battery-percent span {
+  color: #a5b4c7;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+/* 배터리 외형 */
+.battery-app .battery-gauge {
+  display: flex;
+  align-items: center;
+}
+
+.battery-app .battery-body {
+  padding: 6px;
+  min-width: 0;
+  flex: 1;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+}
+
+.battery-app .battery-terminal {
+  width: 7px;
+  height: 24px;
+  border-radius: 0 4px 4px 0;
+  background: #94a3b8;
+}
+
+/* 배터리 게이지 */
+.battery-app .battery-cells {
+  height: 48px;
+  display: flex;
+  gap: 4px;
+}
+
+.battery-app .cell {
+  min-width: 0;
+  flex: 1;
+  border-radius: 3px;
+  background: #344253;
+  transition: background-color 0.25s;
+}
+
+.battery-app .red .cell.active {
+  background: #f87171;
+}
+
+.battery-app .yellow .cell.active {
+  background: #facc15;
+}
+
+.battery-app .green .cell.active {
+  background: #4ade80;
+}
+
+.battery-app .battery-scale {
+  margin: 8px 7px 0 0;
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+/* 안내 문구 */
+.battery-app .battery-message {
+  margin: 22px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.battery-app .battery-message.red {
+  color: #f87171;
+}
+
+.battery-app .battery-message.yellow {
+  color: #facc15;
+}
+
+.battery-app .battery-message.green {
+  color: #4ade80;
+}
+
+/* 버튼 */
+.battery-app button {
+  padding: 14px 10px;
+  border: 0;
+  border-radius: 10px;
+  font:
+    600 14px Arial,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    opacity 0.15s;
+}
+
+.battery-app button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.battery-app button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.battery-app button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.battery-app .battery-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.battery-app .battery-actions button {
+  flex: 1;
+}
+
+.battery-app .btn-use {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.battery-app .btn-charge {
+  background: #15803d;
+  color: #fff;
+}
+
+.battery-app .battery-footer {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.battery-app .battery-footer button {
+  flex: 1;
+  font-size: 12px;
+}
+
+.battery-app .btn-history,
+.battery-app .btn-reset {
+  background: #fff;
+  color: #64748b;
+}
+
+.battery-app .battery-footer .btn-history,
+.battery-app .battery-footer .btn-reset {
+  border: 1px solid #e2e8f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battery-app .cell,
+  .battery-app button {
+    transition: none;
+  }
+}
+
+.battery-app .power {
+  margin-top: 12px;
+  width: 100%;
+  background: #17212e;
+  color: #fff;
+  font-size: 13px;
+}
+
+.battery-app .power[aria-pressed="true"] {
+  background: #15803d;
+}
+
+.record {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #eef2f7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.record p {
+  margin: 4px 0;
+}
+
+.record ol {
+  margin: 0;
+  padding-left: 22px;
+  overflow-y: auto;
+  max-height: 100px;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 440px) {
+  .battery-app,
+  .battery-app .battery-card {
+    padding: 12px;
+  }
+
+  .battery-app .battery-actions button,
+  .battery-app .battery-footer button {
+    padding: 12px 4px;
+  }
+}
+
+@media (max-height: 640px) {
+  .battery-app {
+    padding: 10px;
+  }
+
+  .battery-app .battery-card {
+    padding: 16px;
+  }
+
+  .battery-app .battery-header {
+    margin-bottom: 12px;
+  }
+
+  .battery-app .battery-display {
+    padding: 16px;
+  }
+
+  .battery-app .battery-actions {
+    margin-top: 12px;
+  }
+
+  .battery-app .battery-message {
+    margin-top: 12px;
+  }
+}
+
+.battery-app .battery-actions button,
+.battery-app .battery-footer button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.battery-app .bi {
+  flex-shrink: 0;
+}
